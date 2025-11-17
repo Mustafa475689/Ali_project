@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Event Details - EventSync</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">EventSync</a>
+      <a href="index.html" class="btn btn-outline-light">Back</a>
+    </div>
+  </nav>
+
+  <div class="container my-5">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <div class="card shadow-lg animate__animated animate__fadeIn">
+          <img id="eventImage" src="" class="card-img-top" alt="Event">
+          <div class="card-body p-5">
+            <h1 class="fw-bold text-primary" id="eventTitle">Loading...</h1>
+            <p class="text-muted" id="eventMeta"></p>
+            <p id="eventDesc" class="mt-4"></p>
+
+            <div class="d-flex gap-3 mt-4">
+              <a id="registerBtn" href="#" class="btn btn-success btn-lg px-5">Register Now</a>
+              <a href="index.html" class="btn btn-outline-secondary btn-lg">Back to Events</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Events Data (Same as index.html)
+   const events = [
+  {
+    id: 1,
+    title: "Full Stack Web Development Bootcamp",
+    date: "2025-11-25",
+    time: "10:00 AM",
+    location: "ZU Auditorium",
+    category: "Workshop",
+    image: "assets/event1.jpg",
+    description: "Learn HTML, CSS, JS, Node.js in 3 days!"
+  },
+  {
+    id: 2,
+    title: "AI & Future of Tech",
+    date: "2025-12-05",
+    time: "02:00 PM",
+    location: "Main Hall",
+    category: "Seminar",
+    image: "assets/event2.jpg",
+    description: "Expert talk on AI, ML, and career paths."
+  },
+  {
+    id: 3,
+    title: "Annual Sports Fest 2025",
+    date: "2025-12-15",
+    time: "09:00 AM",
+    location: "Sports Ground",
+    category: "Sports",
+    image: "assets/event3.jpg",
+    description: "Cricket, Football, Badminton & more!"
+  },
+  {
+    id: 4,
+    title: "Cyber Security Awareness Week",
+    date: "2025-11-28",
+    time: "11:00 AM",
+    location: "ZU Lab 101",
+    category: "Workshop",
+    image: "assets/event4.jpg",
+    description: "Learn about phishing, passwords, and online safety."
+  },
+  {
+    id: 5,
+    title: "Entrepreneurship Summit 2025",
+    date: "2025-12-10",
+    time: "09:30 AM",
+    location: "Main Auditorium",
+    category: "Seminar",
+    image: "assets/event5.jpg",
+    description: "Meet startup founders and pitch your ideas!"
+  },
+  {
+    id: 6,
+    title: "Cultural Fest & Food Fair",
+    date: "2025-12-20",
+    time: "04:00 PM",
+    location: "ZU Ground",
+    category: "Concert",
+    image: "assets/event6.jpg",
+    description: "Music, dance, food stalls from all provinces!"
+  }
+];
+    // Get ID from URL
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const event = events.find(e => e.id == id);
+
+    if (event) {
+      document.getElementById('eventImage').src = event.image;
+      document.getElementById('eventTitle').textContent = event.title;
+      document.getElementById('eventMeta').innerHTML = `
+        <strong>Date:</strong> ${event.date} | ${event.time}<br>
+        <strong>Location:</strong> ${event.location}<br>
+        <strong>Category:</strong> <span class="badge bg-primary">${event.category}</span>
+      `;
+      document.getElementById('eventDesc').textContent = event.description;
+      document.getElementById('registerBtn').href = `register-event.html?id=${id}`;
+    } else {
+      document.body.innerHTML = `
+        <div class="container text-center mt-5">
+          <div class="alert alert-danger p-5">
+            <h3>Event Not Found!</h3>
+            <p>The event you're looking for doesn't exist.</p>
+            <a href="index.html" class="btn btn-primary">Back to Home</a>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
